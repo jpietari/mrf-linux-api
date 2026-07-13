@@ -114,7 +114,7 @@ int XL_check_device(volatile short *flash)
 void XL_dump_block(volatile short *flash, int ba)
 {
   int i;
-  short d;
+  uint16_t d;
 
   ba &= ~(XL_BLOCK_SIZE - 1);
 
@@ -125,8 +125,8 @@ void XL_dump_block(volatile short *flash, int ba)
   for (i = 0; i < XL_BLOCK_SIZE; i +=2 )
     {
       d = be16_to_cpu(*(flash + ((ba + i) >> 1)));
-      putchar(d >> 8);
-      putchar(d & 0x00ff);
+      putchar(bit_reverse_byte[d >> 8]);
+      putchar(bit_reverse_byte[d & 0x00ff]);
     }
 }
 
